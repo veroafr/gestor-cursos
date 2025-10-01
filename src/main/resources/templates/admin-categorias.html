@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin — Categorias</title>
+  <link rel="stylesheet" th:href="@{/css/app.css}" />
+</head>
+<body>
+<header class="topbar">
+  <h1>Admin • Categorias</h1>
+  <nav>
+    <ul class="menu">
+      <li><a th:href="@{/admin}">&larr; Painel</a></li>
+    </ul>
+  </nav>
+  <div style="margin-left:auto;"></div>
+  <a class="login-btn" th:href="@{/logout}">Sair</a>
+</header>
+
+<main class="container">
+  <h2 style="margin:0 0 12px 0;">Cadastrar / Editar Categoria</h2>
+  <p style="color:#cbd5e1; margin-top:6px;">Defina o nome da categoria e salve.</p>
+
+  <form method="post" th:action="@{/admin/categorias}" class="form-grid" th:object="${categoria}" style="margin-top:12px;">
+    <input type="hidden" th:field="*{id}" />
+    <label>Nome
+      <input th:field="*{nome}" required />
+    </label>
+    <div>
+      <button type="submit" class="btn">Salvar</button>
+    </div>
+  </form>
+
+  <h3 style="margin:24px 0 8px;">Categorias cadastradas</h3>
+  <table class="table">
+    <thead>
+    <tr>
+      <th>ID</th>
+      <th>Nome</th>
+      <th style="width:160px;">Ações</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="c : ${categorias}">
+      <td th:text="${c.id}"></td>
+      <td th:text="${c.nome}"></td>
+      <td>
+        <a class="btn" th:href="@{|/admin/categorias/editar/${c.id}|}">Editar</a>
+        <form th:action="@{|/admin/categorias/excluir/${c.id}|}" method="post" style="display:inline">
+          <button class="btn danger" type="submit">Excluir</button>
+        </form>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+</main>
+
+<footer class="footer">
+  <small>Admin • Categorias</small>
+</footer>
+</body>
+</html>

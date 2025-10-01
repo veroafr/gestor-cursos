@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin — Cursos</title>
+  <link rel="stylesheet" th:href="@{/css/app.css}" />
+</head>
+<body>
+<header class="topbar">
+  <h1>Admin • Cursos</h1>
+  <nav>
+    <ul class="menu">
+      <li><a th:href="@{/admin}">&larr; Painel</a></li>
+    </ul>
+  </nav>
+  <div style="margin-left:auto;"></div>
+  <a class="login-btn" th:href="@{/logout}">Sair</a>
+</header>
+
+<main class="container">
+  <h2 style="margin:0 0 12px 0;">Cadastrar / Editar Curso</h2>
+  <p style="color:#cbd5e1; margin-top:6px;">Preencha os dados abaixo e salve.</p>
+
+  <!-- Formulário -->
+  <form method="post" th:action="@{/admin/cursos}" class="form-grid" style="margin-top:12px;">
+    <input type="hidden" name="id" th:value="${cursoEdit != null} ? ${cursoEdit.id} : ''"/>
+
+    <label>Nome
+      <input name="nome" th:value="${cursoEdit != null} ? ${cursoEdit.nome} : ''" required />
+    </label>
+
+    <label>Data Início
+      <input type="date" name="dataInicio"
+             th:value="${cursoEdit != null} ? ${#temporals.format(cursoEdit.dataInicio, 'yyyy-MM-dd')} : ''" required />
+    </label>
+
+    <label>Data Final
+      <input type="date" name="dataFinal"
+             th:value="${cursoEdit != null} ? ${#temporals.format(cursoEdit.dataFinal, 'yyyy-MM-dd')} : ''" required />
+    </label>
+
+    <label>Imagem (URL)
+      <input name="imagem" th:value="${cursoEdit != null} ? ${cursoEdit.imagem} : ''" />
+    </label>
+
+    <label style="grid-column: 1 / -1;">Descrição
+      <textarea name="descricao" rows="4"
+                th:text="${cursoEdit != null} ? ${cursoEdit.descricao} : ''"></textarea>
+    </label>
+
+    <label>Professor
+      <select name="professorId" required>
+        <option value="" disabled th:if="${cursoEdit == null}" selected>Selecione</option>
+        <option th:each="p : ${professores}"
+                th:value="${p.id}"
+                th:text="${p.nome}"
+                th:selected="${cursoEdit != null} ? ${cursoEdit.professor.id} == ${p.id} : false"></option>
+      </select>
+    </label>
+
+    <label>Categoria
+      <select name="categoriaId" required>
+        <option value="" disabled th:if="${cursoEdit == null}" selected>Selecione</option>
+        <option th:each="c : ${categorias}"
+                th:value="${c.id}"
+                th:text="${c.nome}"
+                th:selected="${cursoEdit != null} ? ${cursoEdit.categoria.id} == ${c.id} : false"></option>
+      </select>
+    </label>
+
+    <div>
+      <button type="submit" class="btn">Salvar</button>
+    </div>
+  </form>
+
+  <!-- Lista -->
+  <h3 style="margin:24px 0 8px;">Cursos cadastrados</h3>
+  <div class="table-wrapper">
+    <table class="table">
+      <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nome</th>
+        <th>Professor</th>
+        <th>Categoria</th>
+        <th style="width:160px;">Ações</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr th:each="c : ${cursos}">
+        <td th:text="${c.id}"></td>
+        <td th:text="${c.nome}"></td>
+        <td th:text="${c.professor.nome}"></td>
+        <td th:text="${c.categoria.nome}"></td>
+        <td>
+          <a class="btn" th:href="@{|/admin/cursos/editar/${c.id}|}">Editar</a>
+          <form th:action="@{|/admin/cursos/excluir/${c.id}|}" method="post" style="display:inline">
+            <button class="btn danger" type="submit">Excluir</button>
+          </form>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+
+<footer class="footer">
+  <small>Admin • Cursos</small>
+</footer>
+</body>
+</html>

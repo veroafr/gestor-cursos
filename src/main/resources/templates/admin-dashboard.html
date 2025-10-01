@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin — Painel</title>
+  <link rel="stylesheet" th:href="@{/css/app.css}" />
+</head>
+<body>
+<header class="topbar">
+  <h1>Administração</h1>
+  <div style="margin-left:auto;"></div>
+  <a class="login-btn" th:href="@{/}">Voltar ao Catálogo</a>
+</header>
+
+<main class="container">
+  <h2 style="margin:0 0 12px 0;">Painel</h2>
+  <p style="color:#cbd5e1; margin-top:6px;">Gerencie os recursos do sistema:</p>
+
+  <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));">
+    <div class="card">
+      <div class="card-body">
+        <h3>Cursos</h3>
+        <p>Crie, edite e exclua cursos.</p>
+        <a class="btn" th:href="@{/admin/cursos}">Abrir</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <h3>Professores</h3>
+        <p>Gerencie o cadastro de professores.</p>
+        <a class="btn" th:href="@{/admin/professores}">Abrir</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <h3>Categorias</h3>
+        <p>Organize cursos por categorias.</p>
+        <a class="btn" th:href="@{/admin/categorias}">Abrir</a>
+      </div>
+    </div>
+  </div>
+
+  <hr style="border:none; border-top:1px solid var(--border); margin:24px 0;" />
+  <a class="btn danger" th:href="@{/logout}">Sair</a>
+</main>
+
+<footer class="footer">
+  <small>Área Administrativa • Catálogo de Cursos</small>
+</footer>
+</body>
+</html>

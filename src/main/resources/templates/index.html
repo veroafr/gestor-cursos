@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Catálogo de Cursos</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}" />
+</head>
+<body>
+<header class="topbar">
+    <h1>CursosTec</h1>
+
+    <nav>
+        <ul class="menu">
+
+            <!-- Menú desplegable de Categorías -->
+            <li class="dropdown">
+                <button type="button" class="dropbtn">Categorias ▾</button>
+                <ul class="dropdown-menu">
+                    <li th:each="c : ${categorias}">
+                        <a th:href="@{|/categoria/${c.id}|}" th:text="${c.nome}">Categoria</a>
+                    </li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Buscador -->
+    <form class="search" method="get" th:action="@{/}">
+        <input type="text" name="q" placeholder="Pesquisar curso..." th:value="${q}"/>
+        <button type="submit">Pesquisar</button>
+    </form>
+
+    <!-- Botón de login destacado a la derecha -->
+    <a class="login-btn" th:href="@{/login}">Login</a>
+</header>
+
+<main class="grid">
+    <div th:if="${categoriaAtual != null}" class="alert">
+        Filtrando por: <b th:text="${categoriaAtual.nome}"></b>
+    </div>
+    <div th:each="curso : ${cursos}" class="card">
+        <img th:if="${curso.imagem != null}" th:src="${curso.imagem}" alt="Imagem do curso"/>
+        <div class="card-body">
+            <h3 th:text="${curso.nome}">Nome</h3>
+            <p><small>Professor(a) a cargo: <b th:text="${curso.professor.nome}"></b></small></p>
+            <p th:text="${#strings.abbreviate(curso.descricao, 120)}">Descrição</p>
+            <a th:href="@{|/curso/${curso.id}|}" class="btn">Ver detalhes</a>
+        </div>
+    </div>
+</main>
+
+<footer class="footer">
+    <small>Desenvolvido por Veronica Ferreira.</small>
+</footer>
+</body>
+</html>

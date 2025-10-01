@@ -1,0 +1,25 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${curso.nome}">Detalhe do Curso</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}" />
+</head>
+<body>
+<div class="container">
+    <a href="/" class="btn">&larr; Voltar</a>
+    <div class="detail">
+        <img th:if="${curso.imagem != null}" th:src="${curso.imagem}" class="cover" alt="Imagem do curso"/>
+        <div class="info">
+            <h1 th:text="${curso.nome}">Nome</h1>
+            <p><b>Professor(a) a cargo do curso:</b> <span th:text="${curso.professor.nome}"></span> (<span th:text="${curso.professor.email}"></span>)</p>
+            <p><b>Categoria:</b> <span th:text="${curso.categoria.nome}"></span></p>
+            <p><b>Início:</b> <span th:text="${#temporals.format(curso.dataInicio, 'dd/MM/yyyy')}"></span></p>
+            <p><b>Fim:</b> <span th:text="${#temporals.format(curso.dataFinal, 'dd/MM/yyyy')}"></span></p>
+            <p th:utext="${#strings.replace(curso.descricao, '\n', '<br/>')}">Descrição</p>
+        </div>
+    </div>
+</div>
+</body>
+</html>

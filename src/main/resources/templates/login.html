@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Login — Área Administrativa</title>
+  <link rel="stylesheet" th:href="@{/css/app.css}" />
+</head>
+<body>
+<header class="topbar">
+  <h1>Área Administrativa</h1>
+
+  <!-- Espacio flexible para empujar a la derecha -->
+  <div style="margin-left:auto;"></div>
+
+  <!-- Enlace de regreso al catálogo -->
+  <a class="login-btn" th:href="@{/}">Volver ao Catálogo</a>
+</header>
+
+<main class="container">
+  <h2 style="margin-top:0;">Login</h2>
+  <p style="color:#cbd5e1; margin-top:6px;">Insira seu usuário e senha para acessar o painel administrativo.</p>
+
+  <form method="post" th:action="@{/login}" class="form-grid" style="margin-top:16px;">
+    <label>
+      Usuário
+      <input name="username" placeholder="admin" required />
+    </label>
+
+    <label>
+      Senha
+      <input type="password" name="password" placeholder="••••••••" required />
+    </label>
+
+    <div>
+      <button type="submit" class="btn">Entrar</button>
+    </div>
+  </form>
+
+  <!-- Mensaje de error si las credenciales no son válidas -->
+  <p th:if="${erro}" class="alert" th:text="${erro}" style="margin-top:16px;"></p>
+
+  <hr style="border:none; border-top:1px solid var(--border); margin:24px 0;" />
+
+  
+</main>
+
+<footer class="footer">
+  <small>Desenvolvido por Veronica Ferreira.</small>
+</footer>
+</body>
+</html>
